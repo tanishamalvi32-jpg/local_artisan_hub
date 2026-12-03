@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-cream: #F8F3EA;
+  --color-ivory: #FFFDF9;
+  --color-linen: #EFE7D8;
+  --color-espresso: #3B2A20;
+  --color-espresso-muted: #665144;
+  --color-terracotta: #B85C38;
+  --color-terracotta-dark: #9A4828;
+  --color-ochre: #D4A24C;
+  --color-sage: #7D8B68;
+  --color-hairline: #E3D8C6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F3EA;
+    color: #3B2A20;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-offset: 2px;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #B85C38;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle handmade paper texture overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(59, 42, 32, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Very subtle diamond block-print inspired motif */
+.craft-lattice {
+  background-image:
+    linear-gradient(45deg, rgba(184, 92, 56, 0.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(184, 92, 56, 0.03) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(184, 92, 56, 0.03) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(184, 92, 56, 0.03) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
